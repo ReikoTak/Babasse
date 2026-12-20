@@ -137,7 +137,7 @@ pv.onpointerup=pv.onpointercancel=()=>{dr=null};
 ['b','w','n'].forEach(id=>{$(id).oninput=draw;$('s'+id).oninput=draw});
 let lf=$('b');['b','w','n'].forEach(k=>$(k).addEventListener('focus',()=>{lf=$(k)}));
 const RK='\u2160\u2169\u2164\u216C\u216D\u216F';
-$('cp').innerHTML=[['Lettres grecques',[...'αβγδεζηθικλμνξοπρςστυφχψω',...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ']],['Puissances',['⁰','²']],['Cyrillique',['ова','ов']],['Baskerville Old Face',[...'IXVLCM'],1]].map(([t,a,bk])=>`<div class="cg"><b>${t}</b><div class="cp">${a.map((c,i)=>`<button type="button"${bk?' class="bk"':''} data-c="${bk?RK[i]:c}">${c}</button>`).join('')}</div></div>`).join('');
+$('cp').innerHTML=[['Lettres grecques',[...'αβγδεζηθικλμνξοπρςστυφχψω',...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ']],['Puissances',['⁰','²','\(^{T}\)','\(^{t}\)']],['Cyrillique',['ова','ов']],['Baskerville Old Face',[...'IXVLCM'],1]].map(([t,a,bk])=>`<div class="cg"><b>${t}</b><div class="cp">${a.map((c,i)=>`<button type="button"${bk?' class="bk"':''} data-c="${bk?RK[i]:c}">${c}</button>`).join('')}</div></div>`).join('');
 $('cp').onmousedown=e=>e.preventDefault();
 $('cp').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;lf.setRangeText(c,lf.selectionStart,lf.selectionEnd,'end');lf.focus();lf.dispatchEvent(new Event('input'))};
 $('zg').onmousedown=$('cp').onmousedown;$('zg').onclick=$('cp').onclick;
